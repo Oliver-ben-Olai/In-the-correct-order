@@ -1,0 +1,24 @@
+{
+  "name": "olai",
+  "version": "1.0.0",
+  "description": "OLAI, a Netlify-ready multimodal AI assistant starter.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx netlify dev",
+    "build": "echo 'OLAI is ready'"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "ai",
+    "assistant",
+    "netlify",
+    "openai",
+    "image-generation",
+    "video-generation"
+  ],
+  "license": "MIT"
+}

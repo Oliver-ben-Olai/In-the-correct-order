@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="OLAI is a Netlify-ready AI assistant for chat, coding, image generation, and video generation."
+    />
+    <title>OLAI</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <aside class="sidebar" aria-label="OLAI controls">
+        <div class="brand">
+          <span class="mark" aria-hidden="true">O</span>
+          <div>
+            <h1>OLAI</h1>
+            <p>Build, write, imagine, ship.</p>
+          </div>
+        </div>
+
+        <nav class="modes" aria-label="Assistant modes">
+          <button class="mode-button active" data-mode="chat" type="button">Chat</button>
+          <button class="mode-button" data-mode="code" type="button">Code</button>
+          <button class="mode-button" data-mode="image" type="button">Image</button>
+          <button class="mode-button" data-mode="video" type="button">Video</button>
+        </nav>
+
+        <section class="panel status-panel" aria-label="Deployment checklist">
+          <h2>Deploy Ready</h2>
+          <ul>
+            <li>GitHub friendly file structure</li>
+            <li>Netlify functions included</li>
+            <li>API key stays server-side</li>
+            <li>Text, code, image, and video endpoints</li>
+          </ul>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow" id="modeEyebrow">General assistant</p>
+            <h2 id="modeTitle">What should OLAI help with?</h2>
+          </div>
+          <button id="clearButton" class="ghost-button" type="button">Clear</button>
+        </header>
+
+        <section id="conversation" class="conversation" aria-live="polite">
+          <article class="message assistant">
+            <div class="avatar">O</div>
+            <div class="bubble">
+              <p>
+                I am OLAI. Ask me to write, plan, code, generate images, or start a
+                video job. Add your API key in Netlify and I become fully connected.
+              </p>
+            </div>
+          </article>
+        </section>
+
+        <form id="promptForm" class="composer">
+          <textarea
+            id="promptInput"
+            name="prompt"
+            rows="3"
+            placeholder="Ask OLAI anything..."
+            required
+          ></textarea>
+
+          <div class="composer-actions">
+            <label class="select-label">
+              Model
+              <select id="modelSelect" name="model">
+                <option value="gpt-5.5">GPT-5.5</option>
+                <option value="gpt-5.4">GPT-5.4</option>
+                <option value="gpt-5.4-mini">GPT-5.4 Mini</option>
+              </select>
+            </label>
+            <button id="sendButton" class="send-button" type="submit">Send</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
